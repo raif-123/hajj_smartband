@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>رائف عبدالمجيد اللحياني | أسوارة الحج الذكية - أولمبياد الإبداع</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #f9f5f0 0%, #ece8e0 100%);
+            color: #1e1a15;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #d9cdb0;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b8860b;
+            border-radius: 10px;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: auto;
+            padding: 1rem 2rem;
+        }
+
+        /* الهيدر بنظام ذهبي وأسود */
+        header {
+            background: rgba(0, 0, 0, 0.92);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #d4af37;
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 0.8rem 0;
+        }
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #d4af37, #f9e076);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+        }
+        .logo p {
+            font-size: 0.85rem;
+            color: #d4af37;
+            font-weight: 500;
+        }
+        nav a {
+            text-decoration: none;
+            color: #f0e6d2;
+            font-weight: 600;
+            margin-right: 1.8rem;
+            transition: 0.3s;
+            font-size: 1rem;
+        }
+        nav a:hover {
+            color: #d4af37;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 4px;
+        }
+
+        section {
+            margin: 3rem 0;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 32px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.08);
+            transition: transform 0.2s;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 1.8rem;
+            position: relative;
+            display: inline-block;
+            background: linear-gradient(120deg, #b8860b, #d4af37);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            right: 0;
+            width: 70%;
+            height: 4px;
+            background: linear-gradient(90deg, #d4af37, #8b6508);
+            border-radius: 4px;
+        }
+
+        /* بطاقة الطالب المميزة */
+        .student-spotlight {
+            background: linear-gradient(125deg, #fffcf0, #fef7e8);
+            border-right: 8px solid #d4af37;
+            margin-top: 0;
+        }
+        .student-card {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2rem;
+            justify-content: space-between;
+        }
+        .student-info {
+            flex: 2;
+        }
+        .student-info h3 {
+            font-size: 2rem;
+            color: #b8860b;
+            font-weight: 800;
+        }
+        .student-badge {
+            background: #1e1a15;
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border-radius: 60px;
+            color: #d4af37;
+            font-weight: bold;
+            margin: 0.8rem 0;
+        }
+        .olympic-dream {
+            background: #e7dbbc;
+            padding: 0.8rem;
+            border-radius: 28px;
+            margin-top: 1rem;
+            display: inline-block;
+        }
+        .student-icon {
+            flex: 1;
+            text-align: center;
+            font-size: 5rem;
+            color: #b8860b;
+        }
+
+        /* الهيرو مع الصورة التخيلية للأسوارة */
+        .hero {
+            background: linear-gradient(125deg, #ffffff 0%, #fff9ef 100%);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+        .hero-text {
+            flex: 2;
+        }
+        .hero-text h2 {
+            font-size: 2.3rem;
+            font-weight: 800;
+            color: #2c2b26;
+        }
+        .hero-text .highlight {
+            color: #b8860b;
+            border-bottom: 3px solid #d4af37;
+        }
+        .hero-text p {
+            font-size: 1.1rem;
+            margin-top: 1rem;
+            color: #2d2a24;
+        }
+        .hero-bracelet {
+            flex: 1;
+            text-align: center;
+            background: #f8f4ea;
+            border-radius: 48px;
+            padding: 1rem;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+        }
+        .bracelet-img {
+            max-width: 100%;
+            height: auto;
+            filter: drop-shadow(0 8px 12px rgba(0,0,0,0.2));
+        }
+        .bracelet-caption {
+            margin-top: 0.8rem;
+            font-weight: bold;
+            color: #b8860b;
+            background: #1e1a15;
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+        }
+
+        /* معرض الصور التخيلية */
+        .gallery-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+        .gallery-card {
+            background: white;
+            border-radius: 28px;
+            padding: 1rem;
+            text-align: center;
+            width: 260px;
+            transition: all 0.2s;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.05);
+            border: 1px solid #e9d6b0;
+        }
+        .gallery-card:hover {
+            transform: translateY(-6px);
+            border-color: #d4af37;
+        }
+        .gallery-card svg {
+            width: 100%;
+            border-radius: 20px;
+            background: #f0ede8;
+        }
+        .gallery-card h4 {
+            margin: 10px 0 5px;
+            color: #b8860b;
+            font-weight: 800;
+        }
+        .year-badge {
+            background: #1e1a15;
+            color: #d4af37;
+            border-radius: 60px;
+            padding: 4px 12px;
+            font-weight: bold;
+            font-size: 0.8rem;
+            display: inline-block;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin-top: 1rem;
+        }
+        .feature-card {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 1.5rem;
+            transition: all 0.25s;
+            border: 1px solid #f0e2c5;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: #d4af37;
+        }
+        .feature-icon {
+            font-size: 2.5rem;
+            color: #b8860b;
+            margin-bottom: 1rem;
+        }
+        .two-columns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        .col {
+            flex: 1;
+            background: #fefcf7;
+            border-radius: 24px;
+            padding: 1.5rem;
+        }
+        .col h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #b8860b;
+        }
+        .smart-alert {
+            background: linear-gradient(110deg, #fef9ef, #ffffff);
+            border-right: 6px solid #d4af37;
+        }
+        .interactive-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: space-between;
+            margin-top: 1rem;
+        }
+        .card-demo {
+            background: white;
+            border-radius: 28px;
+            padding: 1.5rem;
+            flex: 1;
+            text-align: center;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.05);
+            border: 1px solid #eeddbb;
+        }
+        .btn-demo {
+            background: #b8860b;
+            border: none;
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 60px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: 'Cairo', sans-serif;
+            margin-top: 1rem;
+        }
+        .btn-demo:hover {
+            background: #8b6508;
+            transform: scale(0.97);
+        }
+        .btn-emergency {
+            background: #8b1e1e;
+            color: #ffdf9c;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 100%;
+            font-family: 'Cairo', sans-serif;
+        }
+        .btn-emergency:hover {
+            background: #5e1212;
+        }
+        footer {
+            background: #0a0806;
+            color: #d4af37;
+            text-align: center;
+            padding: 2rem;
+            border-radius: 32px 32px 0 0;
+            margin-top: 3rem;
+            border-top: 2px solid #d4af37;
+        }
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            .hero-text h2 {
+                font-size: 1.8rem;
+            }
+        }
+        .status {
+            margin-top: 1rem;
+            font-weight: 600;
+            background: #f7f0e3;
+            padding: 0.6rem;
+            border-radius: 40px;
+        }
+        .emergency-sim {
+            background: #fcf6e8;
+            border-radius: 24px;
+            padding: 1.2rem;
+            margin-top: 1rem;
+        }
+        .olympic-goal {
+            background: linear-gradient(145deg, #f5eace, #fff5e6);
+            border-radius: 28px;
+            padding: 1rem 1.5rem;
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-content">
+        <div class="logo">
+            <h1>رائف عبدالمجيد اللحياني</h1>
+            <p>ثاني ثانوي - شعبة 2 | طموح أولمبياد الإبداع العلمي</p>
+        </div>
+        <nav>
+            <a href="#home">الرئيسية</a>
+            <a href="#project">المشروع</a>
+            <a href="#gallery">السوار</a>
+            <a href="#goals">الأهداف</a>
+            <a href="#demo">التجربة</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <!-- قسم شخصي مميز: اسمي، صفي، طموح الأولمبياد -->
+    <section class="student-spotlight" id="about-me">
+        <div class="student-card">
+            <div class="student-info">
+                <h3>رائف عبدالمجيد اللحياني</h3>
+                <div class="student-badge"><i class="fas fa-graduation-cap"></i> الصف: ثاني ثانوي - الشعبة 2</div>
+                <p><i class="fas fa-microchip"></i> <strong>مهتم بالتقنية والابتكار</strong>، أؤمن بأن الحلول الذكية تغير واقع المجتمعات. أسعى لتوظيف إنترنت الأشياء والذكاء الاصطناعي في خدمة الحجاج والمعتمرين.</p>
+                <div class="olympic-dream">
+                    <i class="fas fa-trophy" style="color:#d4af37; margin-left: 8px;"></i> 
+                    <strong>طموحي:</strong> الفوز بجائزة الأولمبياد للإبداع العلمي (مسابقة إبداع) لتحويل فكرة "أسوارة الحج الذكية" إلى منتج حقيقي يخدم ضيوف الرحمن.
+                </div>
+            </div>
+            <div class="student-icon">
+                <i class="fas fa-medal"></i>
+                <i class="fas fa-laptop-code" style="font-size: 3.5rem; display: block;"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- الهيرو مع الأسوارة -->
+    <section id="home" class="hero">
+        <div class="hero-text">
+            <h2>مرحبًا، أنا <span class="highlight">رائف عبدالمجيد اللحياني</span> 🕋</h2>
+            <p>طالب في الصف <strong>الثاني الثانوي - الشعبة 2</strong>، شغوف بالتقنيات الحديثة، وأطمح لنيل جائزة <strong>الأولمبياد للإبداع العلمي</strong> عبر مشروعي "أسوارة الحج الذكية - نسك".</p>
+            <p><i class="fas fa-calendar-alt"></i> إصدار 2026 | تصميم أبيض، ذهبي وأسود بشعار نسك</p>
+        </div>
+        <div class="hero-bracelet">
+            <svg class="bracelet-img" width="220" height="220" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+                <rect x="40" y="80" rx="40" ry="40" width="220" height="140" fill="#FFFFFF" stroke="#D4AF37" stroke-width="6"/>
+                <rect x="50" y="90" rx="30" ry="30" width="200" height="120" fill="url(#goldGrad)" stroke="#1A1A1A" stroke-width="3"/>
+                <defs><linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFF8E7" /><stop offset="40%" stop-color="#F3E5AB" /><stop offset="100%" stop-color="#D4AF37" /></linearGradient></defs>
+                <circle cx="150" cy="128" r="28" fill="#1A1A1A" stroke="#D4AF37" stroke-width="3"/>
+                <text x="150" y="136" font-family="Arial" font-size="22" font-weight="bold" fill="#D4AF37" text-anchor="middle" dominant-baseline="middle">نسك</text>
+                <text x="150" y="180" font-family="Arial" font-size="20" font-weight="bold" fill="#D4AF37" text-anchor="middle" stroke="#000" stroke-width="0.5">2026</text>
+                <circle cx="150" cy="128" r="30" fill="none" stroke="#000" stroke-width="2" stroke-dasharray="4 2"/>
+            </svg>
+            <div class="bracelet-caption"><i class="fas fa-bracelet"></i> أسوارة نسك | حلم أولمبياد الإبداع</div>
+        </div>
+    </section>
+
+    <!-- معرض تصاميم الأسوارة مع شعار نسك وتاريخ 2026 -->
+    <section id="gallery" class="gallery">
+        <h2 class="section-title"><i class="fas fa-images"></i> تصاميم أسوارة الحج الذكية - نسك 2026</h2>
+        <div class="gallery-grid">
+            <div class="gallery-card">
+                <svg width="200" height="170" viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="20" y="30" rx="30" ry="30" width="180" height="90" fill="#fff" stroke="#D4AF37" stroke-width="5"/>
+                    <rect x="30" y="38" rx="20" ry="20" width="160" height="74" fill="#1A1A1A" opacity="0.9"/>
+                    <text x="110" y="75" font-size="20" fill="#D4AF37" text-anchor="middle" font-weight="bold">نسك</text>
+                    <text x="110" y="105" font-size="15" fill="#FFFFFF" text-anchor="middle">2026</text>
+                </svg>
+                <h4>إصدار نور</h4>
+                <span class="year-badge"><i class="far fa-calendar-alt"></i> 2026</span>
+            </div>
+            <div class="gallery-card">
+                <svg width="200" height="170" viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="20" y="30" rx="30" ry="30" width="180" height="90" fill="#F9F6E8" stroke="#B8860B" stroke-width="5"/>
+                    <rect x="30" y="38" rx="20" ry="20" width="160" height="74" fill="#12100E" />
+                    <circle cx="110" cy="72" r="18" fill="#D4AF37" />
+                    <text x="110" y="78" font-size="16" fill="#000" text-anchor="middle" font-weight="bold">نسك</text>
+                    <text x="110" y="105" fill="#D4AF37" font-size="14" text-anchor="middle">2026</text>
+                </svg>
+                <h4>الذهبي الأسود</h4>
+                <span class="year-badge">شعار نسك</span>
+            </div>
+            <div class="gallery-card">
+                <svg width="200" height="170" viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="20" y="30" rx="40" ry="40" width="180" height="90" fill="#fff" stroke="#D4AF37" stroke-width="4"/>
+                    <rect x="35" y="43" rx="25" ry="25" width="150" height="65" fill="#2a241b" />
+                    <text x="110" y="82" font-size="19" fill="#D4AF37" text-anchor="middle" font-weight="bold">نسك</text>
+                    <text x="110" y="112" fill="#fff" font-size="12" text-anchor="middle">حج آمن 2026</text>
+                </svg>
+                <h4>الأبيض الفاخر</h4>
+                <span class="year-badge">طوق ذكي</span>
+            </div>
+        </div>
+        <p style="text-align:center; margin-top:1rem; color:#b8860b;"><i class="fas fa-star-of-life"></i> تصاميم تخيلية لأسوارة "نسك" - لون أبيض مع لمسات ذهبية وأسود، وتاريخ 2026</p>
+    </section>
+
+    <!-- تفاصيل مشروع الأسوارة -->
+    <section id="project">
+        <h2 class="section-title">💡 أسوارة الحج الذكية | نسك (فكرة الأولمبياد)</h2>
+        <p style="font-size:1.2rem;">أسوارة تقنية متكاملة GPS، طوارئ، QR صحي، تنبيهات ذكية، مستشعر نبضات وترجمة فورية. مشروعي الطموح للمنافسة في الأولمبياد للإبداع العلمي.</p>
+        <div id="features" class="features-grid"></div>
+    </section>
+
+    <!-- أهداف المشروع والفئة المستهدفة -->
+    <section id="goals">
+        <div class="two-columns">
+            <div class="col">
+                <h3><i class="fas fa-bullseye"></i> أهداف المشروع</h3>
+                <ul style="list-style: none;">
+                    <li><i class="fas fa-check-circle" style="color:#d4af37;"></i> تقليل حالات ضياع الحجاج.</li>
+                    <li><i class="fas fa-check-circle" style="color:#d4af37;"></i> تسريع الاستجابة للحالات الطارئة.</li>
+                    <li><i class="fas fa-check-circle" style="color:#d4af37;"></i> تحسين إدارة الحشود.</li>
+                    <li><i class="fas fa-check-circle" style="color:#d4af37;"></i> رفع مستوى السلامة والأمان لضيوف الرحمن.</li>
+                    <li><i class="fas fa-check-circle" style="color:#d4af37;"></i> دعم التحول التقني ورؤية السعودية 2030.</li>
+                </ul>
+            </div>
+            <div class="col">
+                <h3><i class="fas fa-users"></i> الفئة المستهدفة</h3>
+                <ul style="list-style: none;">
+                    <li><i class="fas fa-user-plus"></i> جميع الحجاج بمختلف الجنسيات.</li>
+                    <li><i class="fas fa-heartbeat"></i> كبار السن وأصحاب الاحتياجات الخاصة.</li>
+                    <li><i class="fas fa-wheelchair"></i> الأشخاص الذين يحتاجون متابعة صحية.</li>
+                    <li><i class="fas fa-hands-helping"></i> فرق الإسعاف والمشرفون.</li>
+                </ul>
+                <p class="mt-2" style="margin-top:1rem; background:#faf0db; padding:0.8rem; border-radius:28px;"><i class="fas fa-globe-asia"></i> أكثر من 2 مليون حاج يستفيدون سنويًا من هذه التقنية.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- سبب اختياري للفكرة مع حلم الأولمبياد -->
+    <section>
+        <h2 class="section-title">📌 سبب اختياري للفكرة وطموح الأولمبياد</h2>
+        <div style="background: #FCF7ED; border-radius: 28px; padding: 1.8rem;">
+            <p><i class="fas fa-quote-right" style="font-size: 2rem; color: #d4af37;"></i> الحج يشهد تجمعات ضخمة، وهذه الأسوارة تجمع بين السلامة، التقنية والرعاية الصحية. اخترت هذه الفكرة لأنها تمثل تحديًا حقيقيًا يمكن حله بالابتكار. أطمح من خلالها للمشاركة في <strong>الأولمبياد للإبداع العلمي (إبداع)</strong> والفوز بالجائزة لتحويل النموذج إلى منتج يخدم ضيوف الرحمن، ويعزز مكانة المملكة التقنية.</p>
+            <div class="olympic-goal">
+                <span><i class="fas fa-microchip fa-fw"></i> رؤية 2030 تدعم المبتكرين الشباب</span>
+                <span><i class="fas fa-trophy fa-fw"></i> طموحي: تحقيق الذهب في الأولمبياد العلمي</span>
+                <span><i class="fas fa-bracelet"></i> مشروع أسوارة نسك</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- تجربة تفاعلية لمحاكاة الأسوارة الذكية -->
+    <section id="demo" class="smart-alert">
+        <h2 class="section-title">⚡ جرب التقنيات الذكية (محاكاة الأسوارة)</h2>
+        <div class="interactive-row">
+            <div class="card-demo"><i class="fas fa-map-marker-alt" style="font-size:2rem;color:#b8860b;"></i><h3>GPS + موقع</h3><button class="btn-demo" id="gpsSimulateBtn"><i class="fas fa-location-dot"></i> إرسال الموقع</button><div id="gpsStatus" class="status">📍 الموقع الافتراضي: عرفات</div></div>
+            <div class="card-demo"><i class="fas fa-heartbeat" style="font-size:2rem;color:#b8860b;"></i><h3>مستشعر نبضات</h3><button class="btn-demo" id="heartRateBtn"><i class="fas fa-stethoscope"></i> قياس النبض</button><div id="heartStatus" class="status">❤️ اضغط لفحص النبض</div></div>
+            <div class="card-demo"><i class="fas fa-exclamation-triangle"></i><h3>تنبيه ازدحام</h3><button class="btn-demo" id="crowdAlertBtn"><i class="fas fa-bell"></i> محاكاة ازدحام</button><div id="alertStatus" class="status">📢 لا توجد ازدحامات</div></div>
+        </div>
+        <div class="emergency-sim">
+            <p><strong><i class="fas fa-sos"></i> زر الطوارئ الذهبي (SOS) </strong> - إرسال الموقع فورًا للجهات المختصة</p>
+            <button id="emergencyBtn" class="btn-emergency"><i class="fas fa-hand-paper"></i> 🚨 زر الطوارئ 🚨</button>
+            <div id="emergencyMsg" style="margin-top: 12px;"></div>
+            <p style="margin-top:12px"><i class="fas fa-qrcode"></i> QR Code صحي (بيانات الحاج المشفرة)</p>
+            <button id="qrSimulate" class="btn-demo" style="background:#8b6508;"><i class="fas fa-qrcode"></i> عرض معلومات QR</button>
+            <div id="qrInfo"></div>
+            <div style="margin-top: 12px;"><i class="fas fa-language"></i> ترجمة فورية: دعم 15 لغة لمساعدة الحجاج</div>
+            <button id="transBtnSim" class="btn-demo" style="background:#5a4a2e;">🌐 تجربة الترجمة الفورية</button>
+            <div id="transDemoMessage"></div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>© 2026 رائف عبدالمجيد اللحياني - ثاني ثانوي (شعبة 2) | مشروع أسوارة الحج الذكية "نسك" | الطموح: الأولمبياد للإبداع العلمي</p>
+    <p><i class="fas fa-calendar-alt"></i> إصدار 2026 - تصميم أبيض، ذهبي وأسود | رؤية السعودية 2030</p>
+</footer>
+
+<script>
+    const mainFeatures = [
+        { icon: "fa-satellite-dish", title: "GPS متطور", desc: "تحديد دقيق لموقع الحاج وإرساله للجهات عند الطوارئ." },
+        { icon: "fa-bell", title: "زر طوارئ ذهبي", desc: "يرسل الموقع فوراً للمشرفين والجهات المختصة." },
+        { icon: "fa-qrcode", title: "QR Code صحي", desc: "يحتوي المعلومات الشخصية والطبية لتسريع الإسعاف." },
+        { icon: "fa-chart-line", title: "تنبيهات ذكية", desc: "تنبيه عند الازدحام والخروج عن مسار الحملة." },
+        { icon: "fa-heartbeat", title: "مستشعر نبضات القلب", desc: "مراقبة صحية لحظية للحاج." },
+        { icon: "fa-language", title: "ترجمة فورية (AI)", desc: "ترجمة فورية لأكثر من 15 لغة لراحة الحجاج." }
+    ];
+    function loadFeatures() {
+        const container = document.getElementById('features');
+        if(container) {
+            container.innerHTML = mainFeatures.map(f => `
+                <div class="feature-card"><div class="feature-icon"><i class="fas ${f.icon}"></i></div><h3>${f.title}</h3><p>${f.desc}</p></div>
+            `).join('');
+        }
+    }
+
+    function simGPS() { document.getElementById('gpsStatus').innerHTML = `📍 الموقع المُرسَل: المسجد الحرام - توسعة الملك فهد (محاكاة GPS) ✅ تم إرسال الموقع للجهات المشرفة.`; }
+    function simHeartRate() { const rate = Math.floor(Math.random() * (108 - 62 + 1) + 62); document.getElementById('heartStatus').innerHTML = `❤️ نبضات القلب: ${rate} نبضة/دقيقة. ${rate>95? '⚠️ ارتفاع بسيط، ينصح بالراحة': 'معدل صحي ممتاز ✅'}`; }
+    let crowdActive = false;
+    function simCrowdAlert() {
+        const alertDiv = document.getElementById('alertStatus');
+        crowdActive = !crowdActive;
+        alertDiv.innerHTML = crowdActive ? "⚠️ ازدحام شديد في المنطقة الحالية، اتبع الإرشادات وتجنب الزحام." : "✅ هدوء تام، الوضع آمن.";
+        alertDiv.style.background = crowdActive ? "#fff0e0" : "#e6f2e8";
+    }
+    function emergencySOS() {
+        const msgDiv = document.getElementById('emergencyMsg');
+        msgDiv.innerHTML = `🚨 تم إرسال إشارة طوارئ! الموقع: جسر الجمرات - العمود 3. تم إشعار الجهات الأمنية والمشرفين (محاكاة الأسوارة).`;
+        msgDiv.style.background = "#ffefef";
+        msgDiv.style.padding = "8px";
+        msgDiv.style.borderRadius = "28px";
+        msgDiv.style.fontWeight = "bold";
+        setTimeout(() => { msgDiv.style.background = ""; }, 3000);
+    }
+    function showQRinfo() {
+        const qrDiv = document.getElementById('qrInfo');
+        qrDiv.innerHTML = `<i class="fas fa-id-card"></i> <strong>بيانات QR افتراضية:</strong> الاسم: عائشة محمد | فصيلة الدم: A+ | أمراض: لا يوجد | رقم الحملة: H-204 | جهة اتصال: 9665xxxxxx (تظهر للمسعف عند المسح)`;
+        qrDiv.style.background = "#f3efdf";
+        qrDiv.style.padding = "0.8rem";
+        qrDiv.style.borderRadius = "28px";
+        qrDiv.style.marginTop = "8px";
+    }
+    function showTranslation() {
+        const transDiv = document.getElementById('transDemoMessage');
+        transDiv.innerHTML = `<div style="background:#f3eaca; padding:12px; border-radius:24px; margin-top:12px;">🌍 الترجمة الفورية: "الحاج بخير، اتبع التعليمات" -> English: "Pilgrim is safe, follow instructions" -> Urdu: "حاجی محفوظ ہے، ہدایات پر عمل کریں" -> الفرنسية: "Le pèlerin est en sécurité".</div>`;
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+        loadFeatures();
+        document.getElementById('gpsSimulateBtn')?.addEventListener('click', simGPS);
+        document.getElementById('heartRateBtn')?.addEventListener('click', simHeartRate);
+        document.getElementById('crowdAlertBtn')?.addEventListener('click', simCrowdAlert);
+        document.getElementById('emergencyBtn')?.addEventListener('click', emergencySOS);
+        document.getElementById('qrSimulate')?.addEventListener('click', showQRinfo);
+        document.getElementById('transBtnSim')?.addEventListener('click', showTranslation);
+    });
+</script>
+</body>
+</html>
